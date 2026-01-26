@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vulnerable-app
+  namespace: vulnerable-apps
+  labels:
+    app: vulnerable-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vulnerable-app
+  template:
+    metadata:
+      labels:
+        app: vulnerable-app
+    spec:
+      containers:
+      - name: vulnerable-container
+        image: nginx:1.14.0 # VULN: 6+ year old version with many CVEs
+        securityContext:
+          privileged: true  # CRITICAL VULN: Container breakout risk
+          runAsUser: 0      # VULN: Running as root
+          allowPrivilegeEscalation: true
+        ports:
+        - containerPort: 80
+        env:
+        - name: DB_PASSWORD
+          value: "super_secret_password_123" # VULN: Hardcoded secrets
+        volumeMounts:
+        - name: host-root
+          mountPath: /host
+      volumes:
+      - name: host-root
+        hostPath:
+          path: / # VULN: Mounting the host's entire file system
