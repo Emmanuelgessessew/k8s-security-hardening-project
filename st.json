@@ -1,0 +1,21 @@
+{
+    "apiVersion": "v1",
+    "kind": "Namespace",
+    "metadata": {
+        "creationTimestamp": "2026-01-26T19:05:08Z",
+        "labels": {
+            "kubernetes.io/metadata.name": "security-tools"
+        },
+        "name": "security-tools",
+        "resourceVersion": "1769454308575327000",
+        "uid": "669dd0c5-7819-4577-9fdc-ff9894bb6ed2"
+    },
+    "spec": {
+        "finalizers": [
+            "kubernetes"
+        ]
+    },
+    "status": {
+        "phase": "Active"
+    }
+}
