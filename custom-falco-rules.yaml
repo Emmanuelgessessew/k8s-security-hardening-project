@@ -1,0 +1,11 @@
+customRules:
+  custom-rules.yaml: |-
+    - rule: Kubectl Executed in Container
+      desc: Detect kubectl commands run inside a container
+      condition: >
+        spawned_process and container and
+        (proc.name in (kubectl, oc, helm))
+      output: >
+        Kubernetes tool executed in container (command=%proc.cmdline container=%container.name)
+      priority: WARNING
+      tags: [kubernetes]
