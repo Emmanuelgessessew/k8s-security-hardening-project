@@ -1,0 +1,30 @@
+Fri Jan 30 13:21:32 2026: Using deprecated engine 'ebpf'. Please consider switching to another engine.
+Fri Jan 30 13:21:32 2026: Falco version: 0.43.0 (x86_64)
+Fri Jan 30 13:21:32 2026: Falco initialized with configuration files:
+Fri Jan 30 13:21:32 2026:    /etc/falco/falco.yaml | schema validation: ok
+Fri Jan 30 13:21:32 2026: System info: Linux version 6.6.113+ (builder@6f764b2e2121) (Chromium OS 17.0_pre498229-r33 clang version 17.0.0 (/mnt/host/source/src/third_party/llvm-project 14f0776550b5a49e1c42f49a00213f7f3fa047bf), LLD 17.0.0) #1 SMP Sat Nov 29 10:43:19 UTC 2025
+Fri Jan 30 13:21:32 2026: Loaded plugin 'container@0.6.1' from file /usr/share/falco/plugins/libcontainer.so
+Fri Jan 30 13:21:32 2026: [libs]: container: Enabled 'podman' container engine.
+Fri Jan 30 13:21:32 2026: [libs]: container: * enabled container runtime socket at '/host/run/podman/podman.sock'
+Fri Jan 30 13:21:32 2026: [libs]: container: Enabled 'docker' container engine.
+Fri Jan 30 13:21:32 2026: [libs]: container: * enabled container runtime socket at '/host/var/run/docker.sock'
+Fri Jan 30 13:21:32 2026: [libs]: container: Enabled 'cri' container engine.
+Fri Jan 30 13:21:32 2026: [libs]: container: * enabled container runtime socket at '/host/run/containerd/containerd.sock'
+Fri Jan 30 13:21:32 2026: [libs]: container: * enabled container runtime socket at '/host/run/crio/crio.sock'
+Fri Jan 30 13:21:32 2026: [libs]: container: * enabled container runtime socket at '/host/run/k3s/containerd/containerd.sock'
+Fri Jan 30 13:21:32 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Fri Jan 30 13:21:32 2026: [libs]: container: Enabled 'containerd' container engine.
+Fri Jan 30 13:21:32 2026: [libs]: container: * enabled container runtime socket at '/host/run/host-containerd/containerd.sock'
+Fri Jan 30 13:21:32 2026: [libs]: container: Enabled 'lxc' container engine.
+Fri Jan 30 13:21:32 2026: [libs]: container: Enabled 'libvirt_lxc' container engine.
+Fri Jan 30 13:21:32 2026: [libs]: container: Enabled 'bpm' container engine.
+Fri Jan 30 13:21:32 2026: Loading rules from:
+Fri Jan 30 13:21:33 2026:    /etc/falco/falco_rules.yaml | schema validation: ok
+Fri Jan 30 13:21:33 2026: Hostname value has been overridden via environment variable to: gke-k8s-security-cluster-default-pool-faa520b6-hp7z
+Fri Jan 30 13:21:33 2026: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+Fri Jan 30 13:21:33 2026: Starting health webserver with threadiness 2, listening on 0.0.0.0:8765
+Fri Jan 30 13:21:33 2026: Loaded event sources: syscall
+Fri Jan 30 13:21:33 2026: Enabled event sources: syscall
+Fri Jan 30 13:21:33 2026: Opening 'syscall' source with BPF probe. BPF probe path: /root/.falco/falco-bpf.o
+Fri Jan 30 13:21:33 2026: [libs]: Trying to open the right engine!
+13:22:50.957133190: Warning Sensitive file opened for reading by non-trusted program | file=/etc/shadow gparent=systemd ggparent=<NA> gggparent=<NA> evt_type=openat user=root user_uid=0 user_loginuid=-1 process=cat proc_exepath=/bin/cat parent=containerd-shim command=cat /etc/shadow terminal=34816 container_id=50e60f62c240 container_name=frontend container_image_repository=docker.io/library/busybox container_image_tag=latest k8s_pod_name=frontend k8s_ns_name=trading-app
