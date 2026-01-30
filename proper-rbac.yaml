@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: trading-app-sa
+  namespace: trading-app
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: trading-app-role
+  namespace: trading-app
+rules:
+# Rule 1: Allow listing ConfigMaps (Safe)
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["get", "list"]
+# Rule 2: Allow reading ONLY the specific trading-secret (Safe)
+- apiGroups: [""]
+  resources: ["secrets"]
+  resourceNames: ["trading-app-secret"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: trading-app-binding
+  namespace: trading-app
+subjects:
+- kind: ServiceAccount
+  name: trading-app-sa
+  namespace: trading-app
+roleRef:
+  kind: Role
+  name: trading-app-role
+  apiGroup: rbac.authorization.k8s.io
