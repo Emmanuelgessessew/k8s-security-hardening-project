@@ -1,7 +1,19 @@
 # 🛡️ Kubernetes Security Hardening Project
 
 ## 🚀 Project Overview
-This project demonstrates a comprehensive security hardening of a Google Kubernetes Engine (GKE) cluster. The goal was to implement a **DevSecOps** pipeline and a **Zero-Trust** runtime environment using industry-standard tools.
+This project demonstrates **defense-in-depth** Kubernetes security by enforcing **Zero-Trust** networking, **policy-as-code** admission control, **runtime threat detection**, and **least-privilege** access on a production-style GKE cluster.
+
+## 🏗️ Security Architecture
+```text
+Developer → GitHub → CI (Trivy)
+                  ↓
+             Hardened GKE Cluster
+       ┌───────────┼───────────┐
+     OPA       NetworkPolicy    RBAC
+  (Admission)     (Zero Trust) (Least Privilege)
+       ↓
+     Falco (Runtime Detection)
+```
 
 ## 🛠️ Tech Stack & Tools
 * **Infrastructure:** GKE (Google Kubernetes Engine)
